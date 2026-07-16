@@ -1,0 +1,65 @@
+{
+  "name": "eccellente",
+  "version": "0.1.0",
+  "description": "Excel (xlsx/xlsm) files for JavaScript — fast, streaming, with eccellente DX",
+  "type": "module",
+  "license": "MIT",
+  "author": "Guilherme Mena (https://github.com/menaguilherme)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/menaguilherme/eccellente.git"
+  },
+  "homepage": "https://github.com/menaguilherme/eccellente#readme",
+  "bugs": {
+    "url": "https://github.com/menaguilherme/eccellente/issues"
+  },
+  "keywords": [
+    "xlsx",
+    "xlsm",
+    "excel",
+    "spreadsheet",
+    "worksheet",
+    "workbook",
+    "ooxml",
+    "streaming",
+    "typescript"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
+    "bench": "node bench/run.mjs",
+    "prepublishOnly": "npm run lint && npm run typecheck && npm test && npm run build",
+    "example": "tsx example/basic.ts",
+    "example:streaming": "tsx example/streaming.ts"
+  },
+  "dependencies": {
+    "fflate": "^0.8.2"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.5.4",
+    "@types/node": "^24.0.0",
+    "tsx": "^4.23.1",
+    "typescript": "^7.0.2",
+    "vitest": "^3.0.0"
+  }
+}

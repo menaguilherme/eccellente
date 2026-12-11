@@ -372,7 +372,8 @@ function fontFromSml(font: Font): FontStyle {
   if (font.b) out.bold = true;
   if (font.i) out.italic = true;
   if (font.strike) out.strike = true;
-  if (font.u !== undefined) out.underline = font.u === 'single' ? true : font.u;
+  if (font.u !== undefined && font.u !== 'none')
+    out.underline = font.u === 'single' ? true : font.u;
   if (font.color) {
     const c = colorFromSml(font.color);
     if (c !== undefined) out.color = c;
@@ -413,7 +414,7 @@ function borderFromSml(border: Border): BorderInput | undefined {
   let any = false;
   for (const edge of ['top', 'right', 'bottom', 'left'] as const) {
     const side = border[edge];
-    if (!side?.style) continue;
+    if (!side?.style || side.style === 'none') continue;
     any = true;
     const color = side.color ? colorFromSml(side.color) : undefined;
     out[edge] = color !== undefined ? { style: side.style, color } : side.style;

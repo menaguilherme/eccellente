@@ -196,7 +196,9 @@ export const mergeCellsSchema = element('mergeCells', {
 });
 
 export const dataValidationSchema = element('dataValidation', {
-  type: attr(oneOf('whole', 'decimal', 'list', 'date', 'time', 'textLength', 'custom')).optional(),
+  type: attr(
+    oneOf('none', 'whole', 'decimal', 'list', 'date', 'time', 'textLength', 'custom'),
+  ).optional(),
   operator: attr(
     oneOf(
       'between',
@@ -250,6 +252,8 @@ export function dataValidationToSml(dv: DataValidation): SmlDataValidation {
 
 export function dataValidationFromSml(sml: SmlDataValidation): DataValidation {
   const { sqref, ...rest } = sml;
+  // "none" (any value) is the default: same as an absent type.
+  if (rest.type === 'none') delete rest.type;
   const dv: DataValidation = { range: sqref };
   for (const [k, v] of Object.entries(rest)) {
     if (v !== undefined) (dv as unknown as Record<string, unknown>)[k] = v;

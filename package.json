@@ -1,6 +1,6 @@
 {
   "name": "eccellente",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Excel (xlsx/xlsm) files for JavaScript — fast, streaming, with eccellente DX",
   "type": "module",
   "license": "MIT",

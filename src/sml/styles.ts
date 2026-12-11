@@ -37,16 +37,17 @@ export const fontSchema = element('font', {
   extend: flagChild('extend'),
   outline: flagChild('outline'),
   shadow: flagChild('shadow'),
-  u: valChild('u', oneOf('single', 'double', 'singleAccounting', 'doubleAccounting')).default(
-    'single',
-  ),
+  u: valChild(
+    'u',
+    oneOf('none', 'single', 'double', 'singleAccounting', 'doubleAccounting'),
+  ).default('single'),
   vertAlign: valChild('vertAlign', oneOf('superscript', 'subscript', 'baseline')).optional(),
   sz: valChild('sz', Float).optional(),
   color: child(colorSchema).optional(),
   name: valChild('name', Str).optional(),
   family: valChild('family', Int).optional(),
   charset: valChild('charset', Int).optional(),
-  scheme: valChild('scheme', oneOf('major', 'minor')).optional(),
+  scheme: valChild('scheme', oneOf('none', 'major', 'minor')).optional(),
 });
 
 export type Font = Infer<typeof fontSchema>;
@@ -113,7 +114,8 @@ export type BorderStyle = (typeof BORDER_STYLES)[number];
 
 function borderSide(tag: string) {
   return element(tag, {
-    style: attr(oneOf(...BORDER_STYLES)).optional(),
+    // "none" is valid in files but means no edge, so it stays out of BorderStyle.
+    style: attr(oneOf('none', ...BORDER_STYLES)).optional(),
     color: child(colorSchema).optional(),
   });
 }
